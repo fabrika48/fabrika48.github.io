@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конкурс рисунков и поделок для дошкольников</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #2d2d2d;
+      line-height: 1.6;
+      background: #fff;
+    }
+    .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 50px 0; }
+    section:nth-child(even) { background: #faf8f5; }
+
+    h1 { font-size: 32px; line-height: 1.25; margin-bottom: 18px; color: #1a1a1a; }
+    h2 { font-size: 26px; margin-bottom: 16px; color: #1a1a1a; }
+    h3 { font-size: 20px; margin-bottom: 10px; }
+    p { margin-bottom: 14px; }
+    .lead { font-size: 18px; color: #444; margin-bottom: 20px; }
+
+    .btn {
+      display: inline-block;
+      background: #e07a5f;
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #c9654a; }
+    .btn-note { font-size: 13px; color: #777; margin-top: 10px; }
+
+    .hero { text-align: center; padding: 70px 0 50px; }
+    .hero h1 { max-width: 700px; margin: 0 auto 20px; }
+    .hero .lead { max-width: 600px; margin: 0 auto 24px; }
+
+    ul { list-style: none; padding: 0; }
+    ul li {
+      padding: 12px 0 12px 28px;
+      position: relative;
+      border-bottom: 1px solid #eee;
+    }
+    ul li:last-child { border-bottom: none; }
+    ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #e07a5f;
+      font-weight: bold;
+    }
+
+    .steps { counter-reset: step; }
+    .step {
+      position: relative;
+      padding: 16px 0 16px 50px;
+      border-bottom: 1px solid #eee;
+    }
+    .step:last-child { border-bottom: none; }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 34px;
+      height: 34px;
+      background: #e07a5f;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .trust-list li::before { content: "•"; font-size: 20px; }
+
+    .faq-item { margin-bottom: 22px; }
+    .faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #1a1a1a; }
+    .faq-item p { margin-bottom: 0; color: #444; }
+
+    .final { text-align: center; padding: 60px 0; }
+    .final h2 { max-width: 600px; margin: 0 auto 24px; }
+
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      border-top: 1px solid #eee;
+    }
+    footer a { color: #888; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 26px; }
+      h2 { font-size: 22px; }
+      .hero { padding: 50px 0 40px; }
+      section { padding: 36px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero">
+    <div class="container">
+      <h1>То, что ребёнок создал сам, достойно признания</h1>
+      <p class="lead">
+        Всероссийский онлайн-конкурс рисунков и поделок для дошкольников.<br>
+        Три победителя в каждом городе. Каждому участнику — именной диплом.<br>
+        Положение разработано с учётом целевых ориентиров Федеральной образовательной программы дошкольного образования (ФОП ДО).
+      </p>
+      <a href="#form" class="btn">Участвовать</a>
+      <p class="btn-note">Организационный взнос (проверка работы, именной диплом, призовой фонд).</p>
+    </div>
+  </section>
+
+  <!-- ПОЧЕМУ ЭТО ВАЖНО -->
+  <section>
+    <div class="container">
+      <h2>Почему это важно для ребёнка</h2>
+      <p><strong>Дошкольник не умеет «просто поучаствовать». Для него рисунок — продолжение себя.</strong></p>
+      <p>Когда работу замечают, когда на дипломе появляется его имя, а взрослые говорят «это ты создал», — ребёнок запоминает чувство: «у меня получилось». Это не про первое место. Это про первый опыт признания.</p>
+      <p>Конкурс не сравнивает детей. Он даёт каждому диплом, а самым ярким работам — приз. Без слёз. Без «ты не справился». С уважением к тому, что ребёнок сделал своими руками.</p>
+    </div>
+  </section>
+
+  <!-- ЧТО ПОЛУЧИТ РЕБЁНОК -->
+  <section>
+    <div class="container">
+      <h2>Что получит ваш ребёнок</h2>
+      <ul>
+        <li><strong>Диплом с его именем.</strong> С номером и подписью организатора. Можно распечатать, повесить на стену, показать бабушке.</li>
+        <li><strong>Шанс на приз.</strong> В каждом городе — три призовых места. Победители получают наборы для школьника: всё, что пригодится впереди.</li>
+        <li><strong>Дополнительные номинации.</strong> Помимо трёх основных мест, в каждом городе появятся специальные номинации: «Приз зрительских симпатий», «Самая оригинальная идея», «Творческий дебют» для самых юных.</li>
+        <li><strong>Второй шанс — розыгрыш в группе ВКонтакте.</strong> После регистрации вы получите кодовое слово. Подпишитесь на группу конкурса, напишите это слово в комментариях под постом-розыгрышем — и участвуйте в розыгрыше. Для кого-то это второй шанс на подарок. Участие в розыгрыше бесплатное.</li>
+        <li><strong>Радость участия.</strong> Без стресса и сравнений. С ощущением: «мою работу увидели».</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- КАК ЭТО РАБОТАЕТ -->
+  <section>
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p><strong>Три шага — и работа уже участвует</strong></p>
+      <div class="steps">
+        <div class="step"><strong>Вы регистрируете работу.</strong> Фото рисунка или поделки, имя ребёнка, сад, группа.</div>
+        <div class="step"><strong>Оплачиваете участие.</strong> 390 ₽ — организационный взнос. Диплом приходит после проверки работы.</div>
+        <div class="step"><strong>Ждёте итогов.</strong> В каждом городе — три призовых места. Победители получают наборы для школьника. Все участники — дипломы. Помимо основных мест, в каждом городе появятся специальные номинации: «Приз зрительских симпатий», «Самая оригинальная идея», «Творческий дебют» для самых юных.</div>
+      </div>
+      <p style="margin-top: 20px;"><strong>А после — ловите удачу в группе ВКонтакте.</strong> После регистрации вы получите кодовое слово для участия в розыгрыше среди подписчиков.</p>
+      <a href="#form" class="btn" style="margin-top: 10px;">Зарегистрировать работу</a>
+    </div>
+  </section>
+
+  <!-- ПОЧЕМУ НАМ МОЖНО ДОВЕРЯТЬ -->
+  <section>
+    <div class="container">
+      <h2>Почему нам можно доверять</h2>
+      <p><strong>Конкурс, в котором всё понятно — до старта, а не после</strong></p>
+      <ul class="trust-list">
+        <li><strong>Критерии открыты заранее.</strong> Соответствие теме — 20, самостоятельность по возрасту — 25, оригинальность замысла — 25, аккуратность исполнения — 15, эмоциональная выразительность — 15. Итого 100 баллов. При равенстве побеждает работа с более высоким баллом за оригинальность.</li>
+        <li><strong>Оценка прозрачна.</strong> Каждую работу смотрят не менее двух экспертов независимо. Итог — средний балл. Спорные работы выносит на обсуждение организатор.</li>
+        <li><strong>Экспертная комиссия формируется из приглашённых педагогов и специалистов, которым мы доверяем оценку детского творчества.</strong></li>
+        <li><strong>Правила известны.</strong> Что считается нарушением, как подать апелляцию и в какие сроки — всё в Положении о конкурсе.</li>
+        <li><strong>Положение и критерии доступны до оплаты.</strong> Вы видите правила, а не соглашаетесь «на слово».</li>
+      </ul>
+      <a href="#" class="btn" style="margin-top: 10px;">Скачать Положение о конкурсе (PDF)</a>
+    </div>
+  </section>
+
+  <!-- ВОПРОСЫ И ОТВЕТЫ -->
+  <section>
+    <div class="container">
+      <h2>Вопросы, которые часто задают</h2>
+
+      <div class="faq-item">
+        <h3>Кто может участвовать?</h3>
+        <p>Дошкольники от 3 до 7 лет. Из любого города и любого детского сада.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Как загрузить работу?</h3>
+        <p>На сайте: фото рисунка или поделки, имя ребёнка, сад и группа. Регистрация занимает около 5 минут.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Когда придёт диплом?</h3>
+        <p>После проверки работы — в течение [X] рабочих дней. Диплом электронный, его можно распечатать.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Можно ли вернуть деньги?</h3>
+        <p>Да. Если вы отказались до начала проверки работы — возвращаем взнос полностью. Если работа уже проверена и диплом сформирован — возврат невозможен, услуга оказана. Если работу не приняли по технической причине — возвращаем полностью.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Как участвовать в розыгрыше ВКонтакте?</h3>
+        <p>После регистрации вы получите кодовое слово. Подпишитесь на группу конкурса, напишите это слово в комментариях под постом-розыгрышем. Участие бесплатное.</p>
+      </div>
+      <div class="faq-item">
+        <h3>А если ребёнок не победит?</h3>
+        <p>Он получит именной диплом участника. Для дошкольника это и есть главный результат — признание его труда, а не сравнение с другими.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Это настоящий конкурс?</h3>
+        <p>Да. Есть Положение, открытые критерии, экспертная оценка и дипломы с номером и подписью организатора. Это не документ об образовании, но честный документ конкурса.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Можно участвовать, если нашего сада нет в списке?</h3>
+        <p>Да. Укажите сад вручную при регистрации.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛЬНЫЙ БЛОК -->
+  <section class="final">
+    <div class="container">
+      <h2>Работа вашего ребёнка заслуживает того, чтобы её увидели</h2>
+      <a href="#form" class="btn">Участвовать</a>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer>
+    <div class="container">
+      <p>© [Год] Творческое объединение «[Название]». Организатор конкурса — [ФИО / статус].</p>
+      <p>
+        <a href="#">Положение о конкурсе</a> •
+        <a href="#">Политика обработки персональных данных</a> •
+        <a href="#">Оферта</a> •
+        <a href="#">Контакты</a>
+      </p>
+      <p style="margin-top: 10px;">Согласие на обработку персональных данных ребёнка даёт законный представитель. Публикация работы — только с отдельного согласия.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
