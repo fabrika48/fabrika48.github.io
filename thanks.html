@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оплата прошла — Спасибо за участие!</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 100%);
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+    .gift-badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #475569;
+    }
+    .promo-box {
+      background: #f8fafc;
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .promo-label {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .promo-code {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #1d4ed8;
+      margin-bottom: 10px;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rule-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #78350f;
+      margin-bottom: 20px;
+    }
+    .vk-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 18px;
+      background: #0077ff;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 119, 255, 0.28);
+    }
+    .vk-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #64748b;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="gift-badge">🎁</div>
+    <h1>Оплата прошла, заявка принята!</h1>
+    <p class="subtitle">
+      Спасибо за участие! Работа принята на проверку, а диплом придёт на указанный вами Email.
+    </p>
+
+    <div class="promo-box">
+      <div class="promo-label">Ваше кодовое слово для розыгрыша в ВКонтакте:</div>
+      <div class="promo-code" id="secretWord">РАДУГА-48</div>
+      <button type="button" class="copy-btn" id="copyBtn">Скопировать слово</button>
+    </div>
+
+    <div class="rule-box">
+      <strong>Важно:</strong> чтобы участвовать в розыгрыше призов, нужно <strong>обязательно подписаться</strong> на нашу группу ВКонтакте и использовать это кодовое слово в посте розыгрыша.
+    </div>
+
+    <a class="vk-btn" href="ССЫЛКА_НА_ГРУППУ_ВК" target="_blank" rel="noopener noreferrer">
+      <svg class="vk-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/>
+      </svg>
+      <span>Подписаться на группу ВКонтакте</span>
+    </a>
+
+    <a class="back-link" href="https://fabrika48.github.io/">Вернуться на сайт конкурса</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const codeFromUrl = params.get('code');
+    const secretEl = document.getElementById('secretWord');
+    if (codeFromUrl && codeFromUrl.trim()) {
+      secretEl.textContent = codeFromUrl.trim();
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', function() {
+      const code = secretEl.textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        this.textContent = 'Скопировано ✓';
+        setTimeout(() => { this.textContent = 'Скопировать слово'; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
