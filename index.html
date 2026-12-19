@@ -1,246 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Конкурс рисунков и поделок для дошкольников</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      color: #2d2d2d;
-      line-height: 1.6;
-      background: #fff;
-    }
-    .container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-    section { padding: 50px 0; }
-    section:nth-child(even) { background: #faf8f5; }
-
-    h1 { font-size: 32px; line-height: 1.25; margin-bottom: 18px; color: #1a1a1a; }
-    h2 { font-size: 26px; margin-bottom: 16px; color: #1a1a1a; }
-    h3 { font-size: 20px; margin-bottom: 10px; }
-    p { margin-bottom: 14px; }
-    .lead { font-size: 18px; color: #444; margin-bottom: 20px; }
-
-    .btn {
-      display: inline-block;
-      background: #e07a5f;
-      color: #fff;
-      padding: 16px 36px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 18px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .btn:hover { background: #c9654a; }
-    .btn-note { font-size: 13px; color: #777; margin-top: 10px; }
-
-    .hero { text-align: center; padding: 70px 0 50px; }
-    .hero h1 { max-width: 700px; margin: 0 auto 20px; }
-    .hero .lead { max-width: 600px; margin: 0 auto 24px; }
-
-    ul { list-style: none; padding: 0; }
-    ul li {
-      padding: 12px 0 12px 28px;
-      position: relative;
-      border-bottom: 1px solid #eee;
-    }
-    ul li:last-child { border-bottom: none; }
-    ul li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: #e07a5f;
-      font-weight: bold;
-    }
-
-    .steps { counter-reset: step; }
-    .step {
-      position: relative;
-      padding: 16px 0 16px 50px;
-      border-bottom: 1px solid #eee;
-    }
-    .step:last-child { border-bottom: none; }
-    .step::before {
-      counter-increment: step;
-      content: counter(step);
-      position: absolute;
-      left: 0;
-      top: 14px;
-      width: 34px;
-      height: 34px;
-      background: #e07a5f;
-      color: #fff;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 16px;
-    }
-
-    .trust-list li::before { content: "•"; font-size: 20px; }
-
-    .faq-item { margin-bottom: 22px; }
-    .faq-item h3 { font-size: 17px; margin-bottom: 6px; color: #1a1a1a; }
-    .faq-item p { margin-bottom: 0; color: #444; }
-
-    .final { text-align: center; padding: 60px 0; }
-    .final h2 { max-width: 600px; margin: 0 auto 24px; }
-
-    footer {
-      padding: 30px 0;
-      text-align: center;
-      font-size: 13px;
-      color: #888;
-      border-top: 1px solid #eee;
-    }
-    footer a { color: #888; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 26px; }
-      h2 { font-size: 22px; }
-      .hero { padding: 50px 0 40px; }
-      section { padding: 36px 0; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071526">
+  <meta name="description" content="Всероссийский творческий проект «Золотой след» для дошкольников 5–7 лет.">
+  <title>Золотой след — всероссийский творческий проект</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-  <!-- ПЕРВЫЙ ЭКРАН -->
-  <section class="hero">
-    <div class="container">
-      <h1>То, что ребёнок создал сам, достойно признания</h1>
-      <p class="lead">
-        Всероссийский онлайн-конкурс рисунков и поделок для дошкольников.<br>
-        Три победителя в каждом городе. Каждому участнику — именной диплом.<br>
-        Положение разработано с учётом целевых ориентиров Федеральной образовательной программы дошкольного образования (ФОП ДО).
-      </p>
-      <a href="https://script.google.com/macros/s/AKfycbwK_wdQ0KPp8cIyXUl9WrVLUWgQbLHTH6afSf47NAj5HAQm__0hEqjywvzVN94fkWt3/exec" class="btn">Участвовать</a>
-      <p class="btn-note">Организационный взнос (проверка работы, именной диплом, призовой фонд).</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Золотой след — на главную">
+        <span class="brand-feather" aria-hidden="true">✦</span>
+        <span><strong>Золотой след</strong><small>Всероссийский творческий проект</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Главное меню">
+        <a href="#about">О проекте</a>
+        <a href="#season">Тема сезона</a>
+        <a href="#awards">Награды</a>
+        <a href="#participate">Как принять участие</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="https://script.google.com/macros/s/AKfycbwK_wdQ0KPp8cIyXUl9WrVLUWgQbLHTH6afSf47NAj5HAQm__0hEqjywvzVN94fkWt3/exec">Подать заявку <span>→</span></a>
+      </nav>
     </div>
-  </section>
+  </header>
 
-  <!-- ПОЧЕМУ ЭТО ВАЖНО -->
-  <section>
-    <div class="container">
-      <h2>Почему это важно для ребёнка</h2>
-      <p><strong>Дошкольник не умеет «просто поучаствовать». Для него рисунок — продолжение себя.</strong></p>
-      <p>Когда работу замечают, когда на дипломе появляется его имя, а взрослые говорят «это ты создал», — ребёнок запоминает чувство: «у меня получилось». Это не про первое место. Это про первый опыт признания.</p>
-      <p>Конкурс не сравнивает детей. Он даёт каждому диплом, а самым ярким работам — приз. Без слёз. Без «ты не справился». С уважением к тому, что ребёнок сделал своими руками.</p>
-    </div>
-  </section>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-image" role="img" aria-label="Девочка встречает Жар-птицу в сказочном лесу"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content reveal">
+        <span class="eyebrow">Для дошкольников 5–7 лет</span>
+        <h1>Золотой<br><em>след</em></h1>
+        <p class="hero-subtitle">Всероссийский творческий проект</p>
+        <p class="hero-copy">Одна тема. Тысячи детских историй.<br>Большое творческое событие, которое объединяет города.</p>
+        <a class="button button-gold" href="https://script.google.com/macros/s/AKfycbwK_wdQ0KPp8cIyXUl9WrVLUWgQbLHTH6afSf47NAj5HAQm__0hEqjywvzVN94fkWt3/exec">Участвовать в конкурсе <span>→</span></a>
+        <p class="hero-note">Приём работ до <strong>[укажите дату]</strong><span>•</span> Участие — <strong>390 ₽</strong></p>
+      </div>
+      <div class="hero-bottom-glow"></div>
+    </section>
 
-  <!-- ЧТО ПОЛУЧИТ РЕБЁНОК -->
-  <section>
-    <div class="container">
-      <h2>Что получит ваш ребёнок</h2>
-      <ul>
-        <li><strong>Диплом с его именем.</strong> С номером и подписью организатора. Можно распечатать, повесить на стену, показать бабушке.</li>
-        <li><strong>Шанс на приз.</strong> В каждом городе — три призовых места. Победители получают наборы для школьника: всё, что пригодится впереди.</li>
-        <li><strong>Дополнительные номинации.</strong> Помимо трёх основных мест, в каждом городе появятся специальные номинации: «Приз зрительских симпатий», «Самая оригинальная идея», «Творческий дебют» для самых юных.</li>
-        <li><strong>Второй шанс — розыгрыш в группе ВКонтакте.</strong> После регистрации вы получите кодовое слово. Подпишитесь на группу конкурса, напишите это слово в комментариях под постом-розыгрышем — и участвуйте в розыгрыше. Для кого-то это второй шанс на подарок. Участие в розыгрыше бесплатное.</li>
-        <li><strong>Радость участия.</strong> Без стресса и сравнений. С ощущением: «мою работу увидели».</li>
-      </ul>
-    </div>
-  </section>
+    <section class="facts" id="about" aria-label="Кратко о проекте">
+      <div class="fact"><span class="fact-icon">⌖</span><span><strong>Города-участники</strong><small>Всероссийского проекта</small></span></div>
+      <div class="fact"><span class="fact-icon">♧</span><span><strong>Призы</strong><small>Наборы дошкольника<br>и сертификат «Помощь к школе»</small></span></div>
+      <div class="fact"><span class="fact-icon">☺</span><span><strong>Дети</strong><small>5–7 лет</small></span></div>
+      <div class="fact"><span class="fact-icon">♜</span><span><strong>Одна тема</strong><small>года</small></span></div>
+    </section>
 
-  <!-- КАК ЭТО РАБОТАЕТ -->
-  <section>
-    <div class="container">
-      <h2>Как это работает</h2>
-      <p><strong>Три шага — и работа уже участвует</strong></p>
+    <section class="season section-grid" id="season">
+      <div class="section-copy reveal">
+        <span class="section-kicker">Тема сезона</span>
+        <h2>Мир русских<br>народных сказок</h2>
+        <p>Сказочные герои, волшебные превращения, загадочные леса и удивительные приключения!</p>
+        <p>Предлагаем детям отправиться в мир любимых сказок и рассказать собственную историю с помощью творчества.</p>
+        <p class="gold-quote">То, что ребёнок создал сам, достойно признания — это и есть его золотой след.</p>
+      </div>
+      <div class="season-art reveal">
+        <img src="images/season-landscape.jpeg" alt="Сказочный замок у реки на закате" loading="lazy">
+      </div>
+    </section>
+
+    <section class="awards" id="awards">
+      <div class="awards-heading reveal">
+        <span class="section-kicker">Награды и признание</span>
+        <h2>Диплом получает каждый.<br>Лучшие идут дальше.</h2>
+      </div>
+      <div class="awards-content">
+        <div class="awards-image reveal">
+          <img src="images/diploma-and-art-set.jpeg" alt="Диплом участника и набор для детского творчества" loading="lazy">
+        </div>
+        <div class="award-columns">
+          <article class="award-item reveal">
+            <span class="line-icon">♙</span>
+            <h3>Каждый участник</h3>
+            <p>Именной электронный диплом и кодовое слово для розыгрыша во ВКонтакте.</p>
+          </article>
+          <article class="award-item reveal">
+            <span class="line-icon">♧</span>
+            <h3>Городской этап</h3>
+            <p>Лучшие работы городского отбора получают печатные дипломы, наборы дошкольника и выход в федеральный этап.</p>
+          </article>
+          <article class="award-item reveal">
+            <span class="line-icon">♜</span>
+            <h3>Федеральный этап</h3>
+            <p>3 главных победителя получают сертификаты «Помощь к школе».</p>
+          </article>
+        </div>
+      </div>
+      <div class="vk-note reveal"><span class="vk-mark">вк</span> После подачи заявки участник получает кодовое слово для розыгрыша во ВКонтакте.</div>
+    </section>
+
+    <section class="participate" id="participate">
+      <div class="participate-title reveal">
+        <span class="section-kicker">Как принять участие</span>
+        <h2>4 простых шага<br>к большому путешествию</h2>
+      </div>
       <div class="steps">
-        <div class="step"><strong>Вы регистрируете работу.</strong> Фото рисунка или поделки, имя ребёнка, сад, группа.</div>
-        <div class="step"><strong>Оплачиваете участие.</strong> 390 ₽ — организационный взнос. Диплом приходит после проверки работы.</div>
-        <div class="step"><strong>Ждёте итогов.</strong> В каждом городе — три призовых места. Победители получают наборы для школьника. Все участники — дипломы. Помимо основных мест, в каждом городе появятся специальные номинации: «Приз зрительских симпатий», «Самая оригинальная идея», «Творческий дебют» для самых юных.</div>
+        <article class="step reveal"><span class="step-number">01</span><span class="step-icon">▧</span><h3>Сфотографируйте работу</h3><p>Сделайте чёткое фото рисунка или поделки.</p></article>
+        <article class="step reveal"><span class="step-number">02</span><span class="step-icon">▤</span><h3>Заполните заявку</h3><p>Укажите данные участника и загрузите работу.</p></article>
+        <article class="step reveal"><span class="step-number">03</span><span class="step-icon">▱</span><h3>Оплатите участие</h3><p>Организационный взнос — 390 ₽.</p></article>
+        <article class="step reveal"><span class="step-number">04</span><span class="step-icon">♧</span><h3>Получите диплом</h3><p>После подведения итогов участникам направляются дипломы, победителям — награды согласно этапу.</p></article>
       </div>
-      <p style="margin-top: 20px;"><strong>А после — ловите удачу в группе ВКонтакте.</strong> После регистрации вы получите кодовое слово для участия в розыгрыше среди подписчиков.</p>
-      <a href="#form" class="btn" style="margin-top: 10px;">Зарегистрировать работу</a>
-    </div>
-  </section>
+      <div class="participate-action reveal"><a class="button button-gold" href="https://script.google.com/macros/s/AKfycbwK_wdQ0KPp8cIyXUl9WrVLUWgQbLHTH6afSf47NAj5HAQm__0hEqjywvzVN94fkWt3/exec">Подать заявку <span>→</span></a></div>
+    </section>
 
-  <!-- ПОЧЕМУ НАМ МОЖНО ДОВЕРЯТЬ -->
-  <section>
-    <div class="container">
-      <h2>Почему нам можно доверять</h2>
-      <p><strong>Конкурс, в котором всё понятно — до старта, а не после</strong></p>
-      <ul class="trust-list">
-        <li><strong>Критерии открыты заранее.</strong> Соответствие теме — 20, самостоятельность по возрасту — 25, оригинальность замысла — 25, аккуратность исполнения — 15, эмоциональная выразительность — 15. Итого 100 баллов. При равенстве побеждает работа с более высоким баллом за оригинальность.</li>
-        <li><strong>Оценка прозрачна.</strong> Каждую работу смотрят не менее двух экспертов независимо. Итог — средний балл. Спорные работы выносит на обсуждение организатор.</li>
-        <li><strong>Экспертная комиссия формируется из приглашённых педагогов и специалистов, которым мы доверяем оценку детского творчества.</strong></li>
-        <li><strong>Правила известны.</strong> Что считается нарушением, как подать апелляцию и в какие сроки — всё в Положении о конкурсе.</li>
-        <li><strong>Положение и критерии доступны до оплаты.</strong> Вы видите правила, а не соглашаетесь «на слово».</li>
-      </ul>
-      <a href="#" class="btn" style="margin-top: 10px;">Скачать Положение о конкурсе (PDF)</a>
-    </div>
-  </section>
+    <section class="faq" id="faq">
+      <div class="faq-intro reveal"><span class="section-kicker">Вопросы и ответы</span><h2>Остались вопросы?</h2><p>Мы собрали самые частые из них.</p></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Какие работы принимаются?</summary><p>Рисунки и поделки, выполненные ребёнком самостоятельно по теме сезона. Точные требования будут указаны в Положении о конкурсе.</p></details>
+        <details class="faq-item"><summary>Кто может участвовать?</summary><p>Дошкольники 5–7 лет. Условия участия и возраст на дату подачи заявки будут подробно указаны в Положении.</p></details>
+        <details class="faq-item"><summary>Как проходит оценка?</summary><p>Работы оцениваются по заранее опубликованным критериям. С критериями можно будет ознакомиться в Положении до подачи заявки.</p></details>
+        <details class="faq-item"><summary>Когда придёт диплом?</summary><p>Электронные дипломы направляются после подведения итогов конкурса. Сроки будут указаны в Положении.</p></details>
+        <details class="faq-item"><summary>Как получить приз?</summary><p>Порядок и сроки вручения наград победителям будут опубликованы вместе с итогами конкурса.</p></details>
+        <details class="faq-item"><summary>Куда обратиться, если возникли вопросы?</summary><p>Напишите организаторам по контактам, указанным в разделе сайта и Положении.</p></details>
+      </div>
+    </section>
 
-  <!-- ВОПРОСЫ И ОТВЕТЫ -->
-  <section>
-    <div class="container">
-      <h2>Вопросы, которые часто задают</h2>
+    <section class="closing">
+      <div class="closing-inner reveal">
+        <div class="closing-brand"><span class="brand-feather">✦</span><h2>У каждой истории<br>есть свой золотой след.</h2></div>
+        <div class="closing-action"><p>Пусть творческая работа вашего ребёнка станет частью большого события.</p><a class="button button-gold" href="https://script.google.com/macros/s/AKfycbwK_wdQ0KPp8cIyXUl9WrVLUWgQbLHTH6afSf47NAj5HAQm__0hEqjywvzVN94fkWt3/exec">Подать заявку <span>→</span></a></div>
+      </div>
+    </section>
+  </main>
 
-      <div class="faq-item">
-        <h3>Кто может участвовать?</h3>
-        <p>Дошкольники от 3 до 7 лет. Из любого города и любого детского сада.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Как загрузить работу?</h3>
-        <p>На сайте: фото рисунка или поделки, имя ребёнка, сад и группа. Регистрация занимает около 5 минут.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Когда придёт диплом?</h3>
-        <p>После проверки работы — в течение [X] рабочих дней. Диплом электронный, его можно распечатать.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Можно ли вернуть деньги?</h3>
-        <p>Да. Если вы отказались до начала проверки работы — возвращаем взнос полностью. Если работа уже проверена и диплом сформирован — возврат невозможен, услуга оказана. Если работу не приняли по технической причине — возвращаем полностью.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Как участвовать в розыгрыше ВКонтакте?</h3>
-        <p>После регистрации вы получите кодовое слово. Подпишитесь на группу конкурса, напишите это слово в комментариях под постом-розыгрышем. Участие бесплатное.</p>
-      </div>
-      <div class="faq-item">
-        <h3>А если ребёнок не победит?</h3>
-        <p>Он получит именной диплом участника. Для дошкольника это и есть главный результат — признание его труда, а не сравнение с другими.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Это настоящий конкурс?</h3>
-        <p>Да. Есть Положение, открытые критерии, экспертная оценка и дипломы с номером и подписью организатора. Это не документ об образовании, но честный документ конкурса.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Можно участвовать, если нашего сада нет в списке?</h3>
-        <p>Да. Укажите сад вручную при регистрации.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ФИНАЛЬНЫЙ БЛОК -->
-  <section class="final">
-    <div class="container">
-      <h2>Работа вашего ребёнка заслуживает того, чтобы её увидели</h2>
-      <a href="#form" class="btn">Участвовать</a>
-    </div>
-  </section>
-
-  <!-- ФУТЕР -->
-  <footer>
-    <div class="container">
-      <p>© [Год] Творческое объединение «[Название]». Организатор конкурса — [ФИО / статус].</p>
-      <p>
-        <a href="#">Положение о конкурсе</a> •
-        <a href="#">Политика обработки персональных данных</a> •
-        <a href="#">Оферта</a> •
-        <a href="#">Контакты</a>
-      </p>
-      <p style="margin-top: 10px;">Согласие на обработку персональных данных ребёнка даёт законный представитель. Публикация работы — только с отдельного согласия.</p>
-    </div>
+  <footer class="site-footer">
+    <a class="brand" href="#top"><span class="brand-feather">✦</span><span><strong>Золотой след</strong><small>Всероссийский творческий проект</small></span></a>
+    <nav><a href="#about">О проекте</a><a href="#season">Тема сезона</a><a href="#awards">Награды</a><a href="#participate">Как принять участие</a><a href="#faq">FAQ</a></nav>
+    <div class="footer-social"><a href="#" aria-label="ВКонтакте">вк</a></div>
+    <p class="copyright">© 2027 «Золотой след». Информация о конкурсе и контакты организатора будут добавлены перед запуском.</p>
   </footer>
-
+  <script src="js/main.js"></script>
 </body>
 </html>
