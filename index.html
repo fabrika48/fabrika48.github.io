@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Золотой след — Всероссийский творческий проект</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;background:#050d18}
+    body{font-family:'Montserrat',sans-serif;background:#050d18;color:#f6f1e7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+
+    /* Появление при скролле */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* Фиксированная линия-след прогресса прокрутки */
+    .zs-scroll-track{position:fixed;top:0;left:0;right:0;height:3px;z-index:160;background:rgba(244,207,122,.12);pointer-events:none;overflow:hidden}
+    .zs-scroll-bar{height:100%;width:0%;background:linear-gradient(90deg,#c48929,#f4cf7a,#fff6d6);box-shadow:0 0 12px rgba(244,207,122,.85)}
+
+    /* Шапка */
+    .zs-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 6%;background:rgba(5,13,24,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,207,122,.14);transition:background .3s ease,padding .3s ease}
+    .zs-header.scrolled{background:rgba(4,10,19,.94);padding:10px 6%}
+    .zs-header__wrap{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .zs-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .zs-brand__icon{width:28px;height:28px;flex:0 0 auto;filter:drop-shadow(0 0 8px rgba(244,207,122,.35))}
+    .zs-brand__name{font-family:'Playfair Display',Georgia,serif;font-size:1.18rem;font-weight:700;line-height:1.1;color:#f3cf80}
+    .zs-brand__sub{font-size:.66rem;color:#c9d2de;letter-spacing:.02em;margin-top:2px}
+    .zs-nav{display:flex;align-items:center;gap:26px}
+    .zs-nav a{text-decoration:none;font-size:.86rem;color:#ece5d5;transition:color .22s ease}
+    .zs-nav a:hover{color:#f4cf7a}
+    .zs-nav__cta{padding:9px 22px;border-radius:999px;border:1px solid rgba(244,207,122,.62);background:rgba(14,27,45,.55);color:#fff2cc!important;font-weight:500;transition:background .25s ease,transform .25s ease}
+    .zs-nav__cta:hover{background:rgba(244,207,122,.18);transform:translateY(-1px)}
+    .zs-burger{display:none;background:none;border:1px solid rgba(244,207,122,.45);border-radius:8px;width:40px;height:38px;color:#f4cf7a;cursor:pointer;align-items:center;justify-content:center;font-size:1.25rem}
+
+    /* Блок 1: Hero */
+    .zs-hero{position:relative;min-height:92vh;padding:78px 6% 36px;display:flex;align-items:stretch;background:#050d18;overflow:hidden}
+    .zs-hero__bg{position:absolute;inset:-3% -2%;background:url('images/hero-girl-firebird.jpeg') 72% center/cover no-repeat;filter:brightness(1.06) contrast(1.03) saturate(1.08);transform-origin:75% 45%;animation:zsHeroWingFloat 9s ease-in-out infinite;pointer-events:none}
+    .zs-hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,13,24,.72) 0%,rgba(5,13,24,.34) 44%,rgba(5,13,24,.08) 76%,rgba(5,13,24,.04) 100%),linear-gradient(180deg,rgba(5,13,24,.34) 0%,rgba(5,13,24,.06) 55%,#050d18 100%);pointer-events:none}
+    .zs-hero__fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+    .zs-spark{position:absolute;border-radius:999px;background:radial-gradient(circle,#fff8d6 0%,rgba(244,207,122,.85) 45%,transparent 75%);box-shadow:0 0 10px rgba(244,207,122,.75);opacity:0;animation:zsSparkFly var(--dur,7s) ease-in-out var(--delay,0s) infinite}
+    .zs-butterfly{position:absolute;width:18px;height:14px;opacity:0;filter:drop-shadow(0 0 8px rgba(255,224,140,.85));animation:zsButterflyFlight var(--bdur,11s) ease-in-out var(--bdelay,0s) infinite}
+    .zs-butterfly::before,.zs-butterfly::after{content:'';position:absolute;top:1px;width:9px;height:12px;border-radius:90% 20% 90% 35%;background:radial-gradient(circle at 35% 35%,#fffbe0,#f4cf7a 65%,rgba(212,154,58,.25) 100%);animation:zsWingFlap .42s ease-in-out infinite alternate}
+    .zs-butterfly::before{left:0;transform-origin:right center}
+    .zs-butterfly::after{right:0;transform:scaleX(-1);transform-origin:left center}
+    .zs-hero__wrap{position:relative;z-index:3;max-width:1280px;width:100%;margin:0 auto;display:flex;align-items:stretch}
+    .zs-hero__content{position:relative;max-width:540px;width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+    .zs-hero__top{position:relative;padding:10px 14px 12px;border-radius:16px;background:radial-gradient(ellipse at 30% 45%,rgba(5,13,24,.72) 0%,rgba(5,13,24,.38) 62%,transparent 100%);text-shadow:0 2px 14px rgba(0,0,0,.75)}
+    .zs-hero__bottom{margin-top:auto;padding-top:24px}
+    .zs-pill{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;border:1px solid rgba(244,207,122,.42);background:rgba(10,22,38,.78);color:#f3d48c;font-size:.82rem;margin-bottom:9px}
+    .zs-hero__title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(3rem,6vw,4.7rem);font-weight:700;line-height:1.02;background:linear-gradient(180deg,#fff3c8 0%,#e9b95a 55%,#c48929 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(0,0,0,.85)) drop-shadow(0 8px 24px rgba(0,0,0,.65));margin-bottom:14px}
+    .zs-hero__subtitle{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.3rem,2.3vw,1.9rem);font-weight:600;color:#fff7e2;margin-bottom:12px}
+    .zs-hero__lead{font-size:.9rem;line-height:1.5;color:#e6dfd0;max-width:430px;margin-bottom:0}
+    .zs-gold-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 30px;border-radius:999px;background:linear-gradient(180deg,#fae2a3,#e6b456 52%,#c98f2e);color:#1c1306;font-weight:600;font-size:.96rem;text-decoration:none;border:1px solid #fff3cc;box-shadow:0 10px 26px rgba(212,154,58,.38),inset 0 1px 2px rgba(255,255,255,.65);transition:transform .25s ease,box-shadow .25s ease;cursor:pointer}
+    .zs-gold-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 32px rgba(212,154,58,.52)}
+    .zs-gold-btn:disabled{opacity:.65;cursor:wait}
+    .zs-hero__meta{margin-top:16px;margin-bottom:0;font-size:.86rem;color:#c9d2de}
+
+    @keyframes zsHeroWingFloat{0%,100%{transform:translate3d(0,0,0) scale(1.02) rotate(0deg)}50%{transform:translate3d(-10px,-12px,0) scale(1.055) rotate(-0.7deg)}}
+    @keyframes zsSparkFly{0%{opacity:0;transform:translate3d(0,18px,0) scale(.5)}20%{opacity:.95}75%{opacity:.75}100%{opacity:0;transform:translate3d(var(--dx,110px),var(--dy,-130px),0) scale(1.15)}}
+    @keyframes zsButterflyFlight{0%{opacity:0;transform:translate3d(0,12px,0) scale(.75)}15%{opacity:.95}50%{opacity:1;transform:translate3d(calc(var(--bx,140px) * .55),calc(var(--by,-70px) * .8),0) scale(1)}85%{opacity:.85}100%{opacity:0;transform:translate3d(var(--bx,140px),var(--by,-120px),0) scale(.85)}}
+    @keyframes zsWingFlap{0%{transform:rotateY(0deg) rotateZ(-8deg)}100%{transform:rotateY(68deg) rotateZ(14deg)}}
+
+    /* Полоса фактов (#about) */
+    .zs-facts{position:relative;padding:16px 4%;background:#040b15;border-top:1px solid rgba(244,207,122,.22);border-bottom:1px solid rgba(244,207,122,.16)}
+    .zs-facts__wrap{max-width:740px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .zs-fact{display:flex;align-items:flex-start;gap:10px;min-width:0;min-height:82px;padding:12px 13px;border-radius:12px;border:1px solid rgba(244,207,122,.2);background:rgba(10,22,38,.55);overflow:hidden;position:relative;transform-style:preserve-3d;transition:border-color .24s ease,box-shadow .24s ease,transform .18s ease}
+    .zs-fact > div:last-child{min-width:0;flex:1}
+    .zs-fact__icon{width:32px;height:32px;flex:0 0 auto;margin-top:1px;border-radius:50%;border:1px solid rgba(244,207,122,.5);display:flex;align-items:center;justify-content:center;color:#f4cf7a;background:rgba(14,29,48,.65);font-size:.82rem}
+    .zs-fact__title{font-size:.8rem;font-weight:600;color:#fff7e2;line-height:1.25;white-space:normal;overflow-wrap:break-word;word-break:break-word;hyphens:auto}
+    .zs-fact__sub{font-size:.7rem;color:#b8c3d1;margin-top:3px;line-height:1.3;white-space:normal;overflow-wrap:break-word;word-break:break-word;hyphens:auto}
+
+    /* Блок 2: Тема сезона */
+    .zs-theme{position:relative;min-height:460px;padding:84px 6%;display:flex;align-items:center;background:#050d18 url('images/season-landscape.jpeg') 62% center/cover no-repeat;overflow:hidden}
+    .zs-theme::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,24,.68) 0%,rgba(5,13,24,.36) 46%,rgba(5,13,24,.06) 80%,rgba(5,13,24,.02) 100%),linear-gradient(180deg,rgba(5,13,24,.42) 0%,rgba(5,13,24,.04) 50%,rgba(5,13,24,.58) 100%);pointer-events:none}
+    .zs-theme__wrap{position:relative;z-index:2;max-width:1280px;width:100%;margin:0 auto}
+    .zs-theme__box{position:relative;max-width:540px;padding:12px 6px;border-radius:20px;background:radial-gradient(ellipse at 32% 50%,rgba(5,13,24,.72) 0%,rgba(5,13,24,.42) 58%,transparent 100%)}
+    .zs-kicker{font-family:'Playfair Display',Georgia,serif;font-size:1rem;color:#e6b456;margin-bottom:8px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+    .zs-h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,3.2vw,2.85rem);font-weight:700;line-height:1.12;color:#fff7e2;margin-bottom:14px;text-shadow:0 3px 16px rgba(0,0,0,.85)}
+    .zs-text{font-size:.96rem;line-height:1.62;color:#f3ece0;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+
+    /* Блок 3: Награды и признание */
+    .zs-awards{position:relative;padding:28px 6% 34px;margin-top:-12px;background:radial-gradient(circle at 80% 35%,rgba(28,54,82,.22),transparent 55%),#050d18;overflow:hidden}
+    .zs-awards__wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto}
+    .zs-awards__head{max-width:620px;margin-bottom:10px}
+    .zs-awards__head .zs-h2{margin-bottom:0;font-size:clamp(1.7rem,2.7vw,2.3rem)}
+    .zs-awards__stack{max-width:880px;display:flex;flex-direction:column;gap:9px}
+    .zs-awards__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .zs-award{position:relative;overflow:hidden;padding:10px 13px;border-radius:12px;border:1px solid rgba(244,207,122,.24);background:rgba(6,16,30,.84);backdrop-filter:blur(6px);transform-style:preserve-3d;transition:border-color .24s ease,box-shadow .24s ease,transform .18s ease}
+    .zs-award--wide{display:flex;align-items:center;gap:12px;padding:9px 13px}
+    .zs-award--wide .zs-award__badge{margin-bottom:0;flex:0 0 auto}
+    .zs-award__badge{width:26px;height:26px;border-radius:50%;border:1px solid rgba(244,207,122,.5);display:flex;align-items:center;justify-content:center;color:#f4cf7a;font-weight:700;font-size:.78rem;margin-bottom:5px}
+    .zs-award__title{font-size:.88rem;font-weight:600;color:#fff7e2;margin-bottom:2px}
+    .zs-award__desc{font-size:.79rem;line-height:1.32;color:#c9d2de}
+    .zs-awards__media{border-radius:13px;overflow:hidden;border:1px solid rgba(244,207,122,.34);background:#071426;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+    .zs-awards__media img{display:block;width:100%;max-height:200px;object-fit:cover}
+    .zs-awards__banner{padding:8px 16px;border-radius:999px;border:1px solid rgba(244,207,122,.34);background:rgba(7,18,34,.86);font-size:.81rem;color:#f3e7cb}
+
+    /* Блок 4: Как принять участие */
+    .zs-steps{position:relative;padding:28px 6% 36px;margin-top:-12px;background:#050d18;overflow:hidden}
+    .zs-steps::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 74% 55%,rgba(28,54,82,.26),transparent 58%),linear-gradient(180deg,#050d18 0%,#071321 50%,#050d18 100%);pointer-events:none}
+    .zs-steps__wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:250px 1fr;gap:18px 28px;align-items:start}
+    .zs-steps__wrap .zs-h2{margin-bottom:0;font-size:clamp(1.7rem,2.7vw,2.3rem)}
+    .zs-steps__right{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:760px}
+    .zs-steps__grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+    .zs-step{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;border-radius:12px;border:1px solid rgba(244,207,122,.24);background:rgba(7,16,29,.84);transform-style:preserve-3d;transition:border-color .24s ease,box-shadow .24s ease,transform .18s ease}
+    .zs-step:hover{border-color:rgba(244,207,122,.55)}
+    .zs-step__badge{position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,207,122,.52);background:radial-gradient(circle,rgba(26,45,70,.88),rgba(7,16,29,.96));box-shadow:0 6px 16px rgba(0,0,0,.38);display:flex;align-items:center;justify-content:center}
+    .zs-step__icon{width:19px;height:19px;display:flex;align-items:center;justify-content:center}
+    .zs-step__icon svg{width:19px;height:19px;stroke:#f4cf7a;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .zs-step__num{position:absolute;top:-4px;right:-4px;z-index:2;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#f7dc96,#c98f2e);color:#140e04;font-size:.66rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(244,207,122,.45);animation:zsNumPulse 3.2s ease-in-out infinite}
+    .zs-step:nth-child(2) .zs-step__num{animation-delay:.4s}
+    .zs-step:nth-child(3) .zs-step__num{animation-delay:.8s}
+    .zs-step:nth-child(4) .zs-step__num{animation-delay:1.2s}
+    .zs-step__text{font-size:.84rem;line-height:1.28;color:#f2ece0}
+    .zs-steps__right .zs-gold-btn{padding:10px 24px;font-size:.9rem}
+    @keyframes zsNumPulse{0%,100%{box-shadow:0 0 10px rgba(244,207,122,.35)}50%{box-shadow:0 0 18px rgba(244,207,122,.72)}}
+
+    /* Блик и отклик карточек */
+    .zs-tilt-shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,240,194,.2),transparent 65%);transition:opacity .25s ease}
+    @media (hover:hover) and (pointer:fine){
+      .zs-fact:hover,.zs-award:hover,.zs-step:hover{border-color:rgba(244,207,122,.55);box-shadow:0 14px 28px rgba(0,0,0,.38),0 0 18px rgba(244,207,122,.12)}
+      .zs-fact:hover .zs-tilt-shine,.zs-award:hover .zs-tilt-shine,.zs-step:hover .zs-tilt-shine{opacity:1}
+    }
+    @media (hover:none){
+      .zs-fact:active,.zs-award:active,.zs-step:active{transform:scale(.985);border-color:rgba(244,207,122,.65)}
+    }
+
+    /* Блок 5: FAQ */
+    .faq-section{position:relative;padding:26px 6% 34px;margin-top:-12px;background:#050d18;overflow:hidden}
+    .faq-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 72%,rgba(28,58,82,.22),transparent 52%),linear-gradient(180deg,#050d18 0%,#06111e 50%,#050d18 100%);pointer-events:none}
+    .faq-wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:280px 1fr;gap:18px 40px;align-items:start}
+    .faq-wrap .zs-h2{margin-bottom:6px;font-size:clamp(1.7rem,2.7vw,2.3rem)}
+    .faq-sub{font-size:.88rem;line-height:1.4;color:#c9d2de}
+    .faq-list{border-top:1px solid rgba(244,207,122,.22)}
+    .faq-item{border-bottom:1px solid rgba(244,207,122,.22)}
+    .faq-btn{width:100%;background:none;border:none;color:#f5efe2;padding:11px 6px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:color .25s ease}
+    .faq-btn:hover{color:#fff0c2}
+    .faq-chevron{flex:0 0 auto;width:15px;height:15px;stroke:#d9b36a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+    .faq-item.open .faq-chevron{transform:rotate(180deg)}
+    .faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1)}
+    .faq-item.open .faq-panel{grid-template-rows:1fr}
+    .faq-panel-inner{overflow:hidden}
+    .faq-answer{padding:0 6px 12px;font-size:.84rem;line-height:1.48;color:#c2ccd9}
+
+    /* Блок 6: Финальный CTA */
+    .zs-cta{position:relative;padding:64px 6%;background:#050d18 url('images/season-landscape.jpeg') 66% center/cover no-repeat;overflow:hidden;border-top:1px solid rgba(244,207,122,.16)}
+    .zs-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,24,.66) 0%,rgba(5,13,24,.34) 48%,rgba(5,13,24,.08) 80%,rgba(5,13,24,.04) 100%),linear-gradient(180deg,rgba(5,13,24,.46) 0%,rgba(5,13,24,.08) 50%,rgba(5,13,24,.58) 100%);pointer-events:none}
+    .zs-cta__wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+    .zs-cta__left{display:flex;align-items:center;gap:24px;padding:10px 14px;border-radius:18px;background:radial-gradient(ellipse at 35% 50%,rgba(5,13,24,.68) 0%,rgba(5,13,24,.34) 64%,transparent 100%)}
+    .zs-cta__feather{flex:0 0 auto;width:58px;height:58px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 14px rgba(244,207,122,.35));animation:zsFeatherFloat 4.2s ease-in-out infinite}
+    .zs-cta__feather svg{width:54px;height:54px}
+    .zs-cta__title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.85rem,3vw,2.65rem);font-weight:700;line-height:1.15;background:linear-gradient(180deg,#fff2c6 0%,#e9b95a 55%,#c48929 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(0,0,0,.85)) drop-shadow(0 6px 20px rgba(0,0,0,.65))}
+    .zs-cta__right{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:12px 16px;border-radius:18px;background:radial-gradient(ellipse at 40% 50%,rgba(5,13,24,.72) 0%,rgba(5,13,24,.36) 66%,transparent 100%)}
+    .zs-cta__lead{font-size:.98rem;line-height:1.48;color:#fff7e2;max-width:390px;text-shadow:0 2px 14px rgba(0,0,0,.92)}
+    .zs-cta__actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+    .zs-cta__price{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;border-radius:999px;border:1px solid rgba(244,207,122,.55);background:rgba(8,18,32,.78);color:#f6ebd2;font-size:.92rem;font-weight:500;backdrop-filter:blur(6px)}
+    @keyframes zsFeatherFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(-3deg)}}
+
+    /* Подвал */
+    .zs-footer{position:relative;background:#040a13;padding:30px 6%;border-top:1px solid rgba(244,207,122,.16)}
+    .zs-footer__wrap{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .zs-footer__nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center}
+    .zs-footer__nav a{color:#e6dfd0;text-decoration:none;font-size:.82rem;transition:color .22s ease}
+    .zs-footer__nav a:hover{color:#f4cf7a}
+    .zs-footer__socials{display:flex;align-items:center;gap:14px;padding-left:24px;border-left:1px solid rgba(244,207,122,.22)}
+    .zs-footer__soc{height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(244,207,122,.35);display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#f5efe2;text-decoration:none;font-size:.78rem;font-weight:500;transition:transform .22s ease,color .22s ease,border-color .22s ease}
+    .zs-footer__soc svg{width:17px;height:17px;fill:currentColor}
+    .zs-footer__soc:hover{color:#f4cf7a;border-color:rgba(244,207,122,.75);transform:translateY(-2px)}
+
+    /* Модальное окно заявки */
+    .zs-modal{position:fixed;inset:0;height:100vh;height:100dvh;z-index:300;display:none;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 18px max(14px,env(safe-area-inset-bottom))}
+    .zs-modal.is-open{display:flex}
+    .zs-modal__backdrop{position:fixed;inset:0;background:rgba(3,8,16,.82);backdrop-filter:blur(8px)}
+    .zs-modal__dialog{position:relative;z-index:2;width:100%;max-width:620px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;padding:24px 26px 20px;border-radius:20px;border:1px solid rgba(244,207,122,.38);background:linear-gradient(180deg,#091628 0%,#050d18 100%);box-shadow:0 24px 70px rgba(0,0,0,.72);color:#f6f1e7}
+    .zs-modal__close{position:absolute;top:14px;right:14px;z-index:4;width:36px;height:36px;border-radius:50%;border:1px solid rgba(244,207,122,.35);background:rgba(10,22,38,.85);color:#f4cf7a;font-size:1.35rem;line-height:1;cursor:pointer}
+    .zs-modal__head{position:relative;z-index:3;flex:0 0 auto;padding-right:42px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(244,207,122,.14)}
+    .zs-modal__title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.55rem,2.8vw,2.05rem);color:#fff7e2;margin-bottom:12px}
+    .zs-stepper{display:flex;flex-wrap:wrap;gap:8px}
+    .zs-stepper__item{padding:5px 12px;border-radius:999px;font-size:.76rem;border:1px solid rgba(244,207,122,.22);color:#aeb9c8;background:rgba(7,16,29,.65)}
+    .zs-stepper__item.is-active{color:#1c1306;font-weight:600;border-color:#fff3cc;background:linear-gradient(180deg,#fae2a3,#d69f3e)}
+    .zs-modal__step{display:none}
+    .zs-modal__step.is-active{position:relative;z-index:3;display:block;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px;padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:zsStepFade .34s cubic-bezier(.22,1,.36,1)}
+    @keyframes zsStepFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .zs-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .zs-field{display:flex;flex-direction:column;gap:6px}
+    .zs-field--full{grid-column:1 / -1}
+    .zs-field span{font-size:.78rem;color:#e5dcc8}
+    .zs-field input,.zs-field select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(244,207,122,.28);background:rgba(5,13,24,.85);color:#fff7e2;font-family:'Montserrat',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s ease}
+    .zs-field input:focus,.zs-field select:focus{border-color:#f4cf7a}
+    .zs-upload{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(244,207,122,.48);background:rgba(8,19,34,.72);cursor:pointer;transition:border-color .2s ease,background .2s ease}
+    .zs-upload:hover{border-color:#f4cf7a;background:rgba(14,29,48,.82)}
+    .zs-upload input{display:none}
+    .zs-upload__preview{width:58px;height:58px;border-radius:10px;overflow:hidden;border:1px solid rgba(244,207,122,.4);flex:0 0 auto}
+    .zs-upload__preview img{width:100%;height:100%;object-fit:cover;display:block}
+    .zs-upload__copy{display:flex;flex-direction:column;gap:2px}
+    .zs-upload__copy strong{font-size:.88rem;color:#fff4d2}
+    .zs-upload__copy small{font-size:.76rem;color:#b8c3d1}
+    .zs-consents{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+    .zs-check{display:flex;align-items:flex-start;gap:10px;font-size:.8rem;line-height:1.4;color:#d6cec0;cursor:pointer}
+    .zs-check input{margin-top:2px;accent-color:#e6b456;flex:0 0 auto}
+    .zs-check a{color:#f4cf7a;text-decoration:underline}
+    .zs-form-error{margin-top:12px;padding:9px 12px;border-radius:10px;border:1px solid rgba(235,110,110,.55);background:rgba(90,20,28,.45);color:#ffd4d8;font-size:.82rem}
+    .zs-draft-status{margin-top:10px;padding:8px 12px;border-radius:10px;border:1px solid rgba(244,207,122,.26);background:rgba(10,24,42,.75);color:#d7e0ec;font-size:.8rem}
+    .zs-modal__actions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px;padding-bottom:8px}
+    .zs-modal__actions--split{justify-content:space-between;flex-wrap:wrap}
+    .zs-modal__submit{width:100%}
+    .zs-ghost-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;border:1px solid rgba(244,207,122,.45);background:rgba(10,22,38,.7);color:#f5efe2;font-family:'Montserrat',sans-serif;font-size:.88rem;cursor:pointer}
+    .zs-ghost-btn:hover{border-color:#f4cf7a}
+    .zs-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(244,207,122,.24);background:rgba(7,16,29,.78);font-size:.84rem}
+    .zs-summary div span{color:#aeb9c8;display:block;font-size:.73rem}
+    .zs-pay-note{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(244,207,122,.22);background:rgba(12,25,44,.65);font-size:.84rem;line-height:1.48;color:#e5dcc8}
+    .zs-done{position:relative;text-align:center;padding:10px 0 6px}
+    .zs-done__badge{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid rgba(244,207,122,.45);color:#f4cf7a;font-size:.78rem;margin-bottom:10px}
+    .zs-done__title{font-family:'Playfair Display',Georgia,serif;font-size:1.5rem;color:#fff7e2;margin-bottom:14px}
+    .zs-code-box{position:relative;z-index:2;display:inline-flex;align-items:center;gap:12px;padding:10px 14px 10px 18px;border-radius:14px;border:1px solid rgba(244,207,122,.72);background:rgba(4,11,21,.92);animation:zsCodeGlow 2.4s ease-in-out infinite}
+    .zs-code-box code{font-family:'Montserrat',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.08em;color:#ffe7a6}
+    .zs-copy-btn{padding:7px 14px;border-radius:999px;border:1px solid rgba(244,207,122,.45);background:rgba(244,207,122,.16);color:#fff4d2;font-size:.8rem;cursor:pointer;transition:transform .2s ease,background .2s ease}
+    .zs-copy-btn.is-copied{transform:scale(1.06);background:rgba(244,207,122,.32)}
+    .zs-done__text{position:relative;z-index:2;max-width:440px;margin:14px auto 0;font-size:.86rem;line-height:1.52;color:#c9d2de}
+    .zs-confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+    .zs-confetti-piece{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;opacity:0;animation:zsConfettiFall var(--cdur,2.3s) cubic-bezier(.22,.7,.36,1) var(--cdelay,0s) forwards}
+    @keyframes zsCodeGlow{0%,100%{box-shadow:0 0 0 rgba(244,207,122,0),0 0 18px rgba(244,207,122,.22)}50%{box-shadow:0 0 0 4px rgba(244,207,122,.12),0 0 32px rgba(244,207,122,.52)}}
+    @keyframes zsConfettiFall{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0deg)}15%{opacity:1}100%{opacity:0;transform:translate3d(var(--cx,0px),340px,0) rotate(var(--crot,360deg))}}
+
+    @media (prefers-reduced-motion:reduce){
+      .zs-hero__bg,.zs-spark,.zs-butterfly,.zs-step__num,.zs-cta__feather,.zs-code-box,.zs-confetti-piece,.zs-modal__step.is-active{animation:none!important}
+      .zs-scroll-bar{transition:none!important}
+    }
+
+    /* Адаптив */
+    @media (max-width:1024px){
+      .zs-steps__wrap{grid-template-columns:1fr;gap:14px}
+      .zs-steps__right{max-width:none}
+    }
+    @media (max-width:960px){
+      .zs-nav{position:fixed;top:64px;right:0;left:0;background:rgba(4,10,19,.98);flex-direction:column;padding:24px 6% 30px;gap:18px;border-bottom:1px solid rgba(244,207,122,.22);transform:translateY(-120%);opacity:0;pointer-events:none;transition:transform .32s ease,opacity .28s ease}
+      .zs-nav.open{transform:translateY(0);opacity:1;pointer-events:auto}
+      .zs-burger{display:flex}
+      .faq-wrap,.zs-cta__wrap{grid-template-columns:1fr;gap:20px}
+      .zs-footer__wrap{flex-direction:column;text-align:center;gap:22px}
+      .zs-footer__socials{padding-left:0;padding-top:16px;border-left:none;border-top:1px solid rgba(244,207,122,.18)}
+    }
+    @media (max-width:760px){
+      .zs-awards__grid{grid-template-columns:1fr}
+      .zs-award--wide{flex-direction:column;align-items:flex-start;gap:6px}
+      .zs-awards__media img{max-height:165px}
+    }
+    @media (max-width:560px){
+      .zs-hero{min-height:84vh;padding:74px 6% 28px}
+      .zs-hero__bg{background-position:86% center}
+      .zs-hero__content{gap:32px}
+      .zs-facts__wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .zs-fact{min-height:88px;padding:10px 10px;gap:8px;align-items:flex-start}
+      .zs-fact__icon{width:26px;height:26px;font-size:.74rem;margin-top:2px}
+      .zs-fact__title{font-size:.74rem;line-height:1.24}
+      .zs-fact__sub{font-size:.64rem;line-height:1.28}
+      .zs-theme{min-height:390px;padding:64px 6%;background-position:78% center}
+      .zs-theme::before{background:linear-gradient(180deg,rgba(5,13,24,.72) 0%,rgba(5,13,24,.24) 55%,rgba(5,13,24,.68) 100%)}
+      .zs-theme__box{padding:8px 4px;background:radial-gradient(ellipse at 45% 50%,rgba(5,13,24,.78) 0%,rgba(5,13,24,.45) 68%,transparent 100%)}
+      .zs-steps__grid{grid-template-columns:1fr;gap:8px}
+      .zs-cta{padding:52px 6%;background-position:78% center}
+      .zs-cta::before{background:linear-gradient(180deg,rgba(5,13,24,.62) 0%,rgba(5,13,24,.26) 52%,rgba(5,13,24,.68) 100%)}
+      .zs-cta__left,.zs-cta__right{padding:10px 12px}
+      .zs-modal{padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom))}
+      .zs-modal__dialog{padding:18px 14px 14px;border-radius:16px}
+      .zs-modal__head{padding-bottom:12px;margin-bottom:12px}
+      .zs-modal__title{font-size:1.4rem;margin-bottom:8px}
+      .zs-form-grid,.zs-summary{grid-template-columns:1fr}
+      .zs-modal__actions--split .zs-gold-btn,.zs-modal__actions--split .zs-ghost-btn{width:100%}
+      .zs-gold-btn,.zs-steps__right .zs-gold-btn{width:100%}
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="zs-scroll-track" aria-hidden="true">
+    <div class="zs-scroll-bar" id="zsScrollBar"></div>
+  </div>
+
+  <header class="zs-header" id="siteHeader">
+    <div class="zs-header__wrap">
+      <a href="#top" class="zs-brand">
+        <svg class="zs-brand__icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="zsFeatherGrad" x1="10" y1="54" x2="54" y2="10" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9e671c"/>
+              <stop offset="52%" stop-color="#f2c464"/>
+              <stop offset="100%" stop-color="#fff1c4"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 52C20 34 33 18 53 10C48 27 38 41 22 48L12 52Z" fill="url(#zsFeatherGrad)"/>
+          <path d="M11 54L46 17" stroke="#fff6d6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="zs-brand__name">Золотой след</div>
+          <div class="zs-brand__sub">Всероссийский творческий проект</div>
+        </div>
+      </a>
+      <nav class="zs-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#about">О проекте</a>
+        <a href="#theme">Тема сезона</a>
+        <a href="#awards">Награды</a>
+        <a href="#steps">Как принять участие</a>
+        <a href="#faq">FAQ</a>
+        <a href="#apply" class="zs-nav__cta" data-open-apply>Подать заявку →</a>
+      </nav>
+      <button class="zs-burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <section class="zs-hero">
+    <div class="zs-hero__bg" aria-hidden="true"></div>
+    <div class="zs-hero__fx" id="heroFx" aria-hidden="true"></div>
+    <div class="zs-hero__wrap">
+      <div class="zs-hero__content reveal">
+        <div class="zs-hero__top">
+          <div class="zs-pill">Для дошкольников 5–7 лет</div>
+          <h1 class="zs-hero__title">Золотой<br>след</h1>
+          <p class="zs-hero__subtitle">Всероссийский творческий проект</p>
+          <p class="zs-hero__lead">Одна тема. Тысячи детских историй. Большое творческое событие, которое объединяет города.</p>
+        </div>
+        <div class="zs-hero__bottom">
+          <a href="#apply" class="zs-gold-btn" data-open-apply>Участвовать в конкурсе →</a>
+          <div class="zs-hero__meta">Приём работ до 20 апреля · Участие — 390 ₽</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zs-facts" id="about">
+    <div class="zs-facts__wrap reveal">
+      <div class="zs-fact"><div class="zs-fact__icon">📍</div><div><div class="zs-fact__title">Города-участники</div><div class="zs-fact__sub">всероссийского проекта</div></div></div>
+      <div class="zs-fact"><div class="zs-fact__icon">🎁</div><div><div class="zs-fact__title">Призы</div><div class="zs-fact__sub">наборы дошкольников и сертификаты «Помощь к школе»</div></div></div>
+      <div class="zs-fact"><div class="zs-fact__icon">✨</div><div><div class="zs-fact__title">Дети 5–7 лет</div><div class="zs-fact__sub">дошкольники и группы садов</div></div></div>
+      <div class="zs-fact"><div class="zs-fact__icon">🏆</div><div><div class="zs-fact__title">Одна тема <strong>года</strong></div><div class="zs-fact__sub">русские сказки</div></div></div>
+    </div>
+  </section>
+
+  <section class="zs-theme" id="theme">
+    <div class="zs-theme__wrap reveal">
+      <div class="zs-theme__box">
+        <div class="zs-kicker">Тема сезона</div>
+        <h2 class="zs-h2">Мир русских народных сказок</h2>
+        <p class="zs-text">Сказочные герои, волшебные превращения, загадочные леса и удивительные приключения! То, что ребёнок создал сам, достойно признания — это и есть его золотой след.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="zs-awards" id="awards">
+    <div class="zs-awards__wrap reveal">
+      <div class="zs-awards__head">
+        <div class="zs-kicker">Награды и признание</div>
+        <h2 class="zs-h2">Диплом получает каждый.<br>Лучшие идут дальше.</h2>
+      </div>
+      <div class="zs-awards__stack">
+        <div class="zs-awards__grid">
+          <div class="zs-award"><div class="zs-award__badge">1</div><div class="zs-award__title">Каждый участник</div><div class="zs-award__desc">Именной электронный диплом и кодовое слово для розыгрыша во ВКонтакте.</div></div>
+          <div class="zs-award"><div class="zs-award__badge">2</div><div class="zs-award__title">Городской этап</div><div class="zs-award__desc">Печатные дипломы, наборы дошкольника и выход в финал.</div></div>
+        </div>
+        <div class="zs-awards__media">
+          <img src="images/diploma-and-art-set.jpeg" alt="Диплом и творческий набор участника конкурса Золотой след">
+        </div>
+        <div class="zs-award zs-award--wide">
+          <div class="zs-award__badge">3</div>
+          <div>
+            <div class="zs-award__title">Федеральный этап</div>
+            <div class="zs-award__desc">3 главных победителя и сертификаты «Помощь к школе».</div>
+          </div>
+        </div>
+        <div class="zs-awards__banner">🎁 После оплаты заявки участник получает кодовое слово для розыгрыша во ВКонтакте.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zs-steps" id="steps">
+    <div class="zs-steps__wrap reveal">
+      <div>
+        <div class="zs-kicker">Как принять участие</div>
+        <h2 class="zs-h2">4 простых шага<br>к большому путешествию</h2>
+      </div>
+      <div class="zs-steps__right">
+        <div class="zs-steps__grid">
+          <div class="zs-step"><div class="zs-step__badge"><div class="zs-step__icon"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.2"/></svg></div><div class="zs-step__num">1</div></div><div class="zs-step__text">Сфотографируйте работу</div></div>
+          <div class="zs-step"><div class="zs-step__badge"><div class="zs-step__icon"><svg viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14.5 3.5V8H19"/><path d="M9 12h6M9 15.5h6"/></svg></div><div class="zs-step__num">2</div></div><div class="zs-step__text">Заполните заявку</div></div>
+          <div class="zs-step"><div class="zs-step__badge"><div class="zs-step__icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></div><div class="zs-step__num">3</div></div><div class="zs-step__text">Оплатите 390 ₽</div></div>
+          <div class="zs-step"><div class="zs-step__badge"><div class="zs-step__icon"><svg viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="4" rx="1"/><path d="M5 12.5v7.5h14v-7.5"/><path d="M12 8.5v11.5"/></svg></div><div class="zs-step__num">4</div></div><div class="zs-step__text">Получите диплом и шанс на приз</div></div>
+        </div>
+        <a href="#apply" class="zs-gold-btn" data-open-apply>Подать заявку →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq">
+    <div class="faq-wrap reveal">
+      <div>
+        <div class="zs-kicker">Вопросы и ответы</div>
+        <h2 class="zs-h2">Остались вопросы?</h2>
+        <p class="faq-sub">Мы собрали самые частые из них.</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false"><span>Какие работы принимаются?</span><svg class="faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-panel"><div class="faq-panel-inner"><div class="faq-answer">Принимаются работы в разных стилях исполнения и различных техниках: рисунки, поделки, аппликации и другие творческие форматы по теме сезона «Мир русских народных сказок».</div></div></div></div>
+        <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false"><span>Как проходит оценка?</span><svg class="faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-panel"><div class="faq-panel-inner"><div class="faq-answer">Работы оцениваются по этапам: сначала городской отбор, затем выбор финалистов и победителей федерального этапа.</div></div></div></div>
+        <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false"><span>Критерии оценивания</span><svg class="faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-panel"><div class="faq-panel-inner"><div class="faq-answer">Оценка идёт по шкале от 0 до 5 баллов за каждый критерий (максимум — 25 баллов): соответствие теме русских сказок; оригинальность замысла; выразительность образа и композиция; работа с цветом, формой и фактурой; аккуратность и самостоятельность ребёнка в выбранной технике.</div></div></div></div>
+        <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false"><span>Как получить приз?</span><svg class="faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-panel"><div class="faq-panel-inner"><div class="faq-answer">Приз будет доставлен в детский сад вместе с дипломом печатного образца.</div></div></div></div>
+        <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false"><span>Что за розыгрыш во ВКонтакте?</span><svg class="faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-panel"><div class="faq-panel-inner"><div class="faq-answer">Дополнительный розыгрыш призов по кодовому слову после оплаты заявки в сообществе во ВКонтакте. Обязательное условие — быть подписчиком сообщества.</div></div></div></div>
+        <div class="faq-item"><button class="faq-btn" type="button" aria-expanded="false"><span>Куда обращаться, если возникли вопросы?</span><svg class="faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-panel"><div class="faq-panel-inner"><div class="faq-answer">Напишите нам в официальное сообщество проекта во ВКонтакте или в мессенджер MAX — ссылки есть в подвале страницы.</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zs-cta" id="apply">
+    <div class="zs-cta__wrap reveal">
+      <div class="zs-cta__left">
+        <div class="zs-cta__feather" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M12 52C20 34 33 18 53 10C48 27 38 41 22 48L12 52Z" fill="url(#zsFeatherGrad)"/>
+            <path d="M11 54L46 17" stroke="#fff6d6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="zs-cta__title">У каждой истории<br>есть свой золотой след.</h2>
+      </div>
+      <div class="zs-cta__right">
+        <p class="zs-cta__lead">Пусть творческая работа вашего ребёнка станет частью большого события.</p>
+        <div class="zs-cta__actions">
+          <span class="zs-cta__price">Участие — 390 ₽</span>
+          <a href="#apply" class="zs-gold-btn" data-open-apply>Подать заявку →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="zs-footer">
+    <div class="zs-footer__wrap">
+      <a href="#top" class="zs-brand">
+        <svg class="zs-brand__icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M12 52C20 34 33 18 53 10C48 27 38 41 22 48L12 52Z" fill="url(#zsFeatherGrad)"/>
+          <path d="M11 54L46 17" stroke="#fff6d6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="zs-brand__name">Золотой след</div>
+          <div class="zs-brand__sub">Всероссийский творческий проект</div>
+        </div>
+      </a>
+      <nav class="zs-footer__nav" aria-label="Навигация в подвале">
+        <a href="#about">О проекте</a>
+        <a href="#theme">Тема сезона</a>
+        <a href="#awards">Награды</a>
+        <a href="#steps">Как принять участие</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="zs-footer__socials">
+        <a href="#vk" class="zs-footer__soc" aria-label="ВКонтакте" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.79 17.5c-5.47 0-8.6-3.75-8.73-10h2.74c.09 4.58 2.11 6.52 3.71 6.92V7.5h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.02h-2.84c-.61-1.9-2.13-3.37-4.14-3.57v3.57h-.3z"/></svg><span>ВК</span></a>
+        <a href="https://max.ru/" class="zs-footer__soc" aria-label="MAX" target="_blank" rel="noopener"><span>MAX</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно заявки «Золотой след» -->
+  <div class="zs-modal" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="zsModalTitle" aria-hidden="true">
+    <div class="zs-modal__backdrop" data-close-modal></div>
+
+    <div class="zs-modal__dialog">
+      <div class="zs-confetti-layer" id="zsConfettiLayer" aria-hidden="true"></div>
+      <button class="zs-modal__close" type="button" aria-label="Закрыть окно" data-close-modal>×</button>
+
+      <div class="zs-modal__head">
+        <div class="zs-kicker">Всероссийский творческий проект</div>
+        <h2 class="zs-modal__title" id="zsModalTitle">Заявка на участие</h2>
+        <div class="zs-stepper" aria-label="Этапы подачи заявки">
+          <span class="zs-stepper__item is-active" data-step-dot="form">1. Анкета</span>
+          <span class="zs-stepper__item" data-step-dot="pay">2. Оплата 390 ₽</span>
+          <span class="zs-stepper__item" data-step-dot="done">3. Кодовое слово</span>
+        </div>
+      </div>
+
+      <form class="zs-modal__step is-active" id="zsApplyForm" data-step="form" novalidate>
+        <div class="zs-form-grid">
+          <label class="zs-field zs-field--full">
+            <span>Имя и фамилия ребёнка *</span>
+            <input type="text" name="childName" placeholder="Например, Софья Смирнова" required>
+          </label>
+          <label class="zs-field">
+            <span>Возраст *</span>
+            <select name="age" required>
+              <option value="">Выберите</option>
+              <option value="5 лет">5 лет</option>
+              <option value="6 лет">6 лет</option>
+              <option value="7 лет">7 лет</option>
+            </select>
+          </label>
+          <label class="zs-field">
+            <span>Город *</span>
+            <input type="text" name="city" placeholder="Например, Казань" required>
+          </label>
+          <label class="zs-field">
+            <span>Детский сад *</span>
+            <input type="text" name="kindergarten" placeholder="Номер или название ДОУ" required>
+          </label>
+          <label class="zs-field">
+            <span>Группа *</span>
+            <input type="text" name="groupName" placeholder="Например, «Сказка»" required>
+          </label>
+          <label class="zs-field">
+            <span>Название работы *</span>
+            <input type="text" name="workTitle" placeholder="Например, Жар-птица у дуба" required>
+          </label>
+          <label class="zs-field">
+            <span>Техника исполнения *</span>
+            <select name="technique" required>
+              <option value="">Выберите технику</option>
+              <option value="Рисунок">Рисунок</option>
+              <option value="Поделка">Поделка</option>
+              <option value="Аппликация">Аппликация</option>
+              <option value="Смешанная техника">Смешанная техника</option>
+            </select>
+          </label>
+          <label class="zs-field zs-field--full">
+            <span>Контакт родителя или педагога (телефон / ВК / почта) *</span>
+            <input type="text" name="contact" placeholder="+7 (999) 000-00-00 или ссылка на профиль" required>
+          </label>
+          <div class="zs-field zs-field--full">
+            <span>Фотография работы *</span>
+            <label class="zs-upload" for="zsWorkPhoto">
+              <input type="file" id="zsWorkPhoto" name="workPhoto" accept="image/jpeg,image/png,image/webp" required>
+              <div class="zs-upload__preview" id="zsPhotoPreview" hidden>
+                <img id="zsPhotoThumb" alt="Предпросмотр работы">
+              </div>
+              <div class="zs-upload__copy">
+                <strong id="zsUploadLabel">Выбрать фото работы</strong>
+                <small>JPG, PNG или WEBP, до 10 МБ · автосжатие перед отправкой</small>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="zs-consents">
+          <label class="zs-check">
+            <input type="checkbox" name="consentPd" required>
+            <span>Я даю <a href="#consent-pd" target="_blank" rel="noopener">согласие на обработку персональных данных</a> участника.</span>
+          </label>
+          <label class="zs-check">
+            <input type="checkbox" name="consentRules" required>
+            <span>Я ознакомлен(а) с <a href="#regulations" target="_blank" rel="noopener">регламентом проекта «Золотой след»</a>.</span>
+          </label>
+          <label class="zs-check">
+            <input type="checkbox" name="consentPublish">
+            <span>Согласен(а) на <a href="#publish-consent" target="_blank" rel="noopener">публикацию работы</a> и сведений об участнике (имя, возраст, город, ДОУ) на сайте и в соцсетях проекта.</span>
+          </label>
+        </div>
+
+        <p class="zs-form-error" id="zsFormError" role="alert" hidden></p>
+
+        <div class="zs-modal__actions">
+          <button type="submit" class="zs-gold-btn zs-modal__submit">Перейти к оплате — 390 ₽ →</button>
+        </div>
+      </form>
+
+      <div class="zs-modal__step" data-step="pay" hidden>
+        <div class="zs-summary" id="zsSummary"></div>
+        <div class="zs-draft-status" id="zsDraftStatus" hidden></div>
+        <div class="zs-pay-note">
+          Оргвзнос за участие: <strong>390 ₽</strong>. Кодовое слово для розыгрыша создаётся и открывается только после подтверждения оплаты.
+        </div>
+        <p class="zs-form-error" id="zsPayError" role="alert" hidden></p>
+        <div class="zs-modal__actions zs-modal__actions--split">
+          <button type="button" class="zs-ghost-btn" id="zsBackToForm">← Изменить анкету</button>
+          <button type="button" class="zs-gold-btn" id="zsConfirmPayBtn">Оплатить 390 ₽ →</button>
+        </div>
+      </div>
+
+      <div class="zs-modal__step" data-step="done" hidden>
+        <div class="zs-done">
+          <div class="zs-done__badge">Оплата подтверждена</div>
+          <h3 class="zs-done__title">Ваше кодовое слово для розыгрыша</h3>
+          <div class="zs-code-box">
+            <code id="zsCodeWord">—</code>
+            <button type="button" class="zs-copy-btn" id="zsCopyCodeBtn">Копировать</button>
+          </div>
+          <p class="zs-done__text">
+            Сохраните его и подпишитесь на сообщество проекта во ВКонтакте — розыгрыш призов проходит среди подписчиков.
+          </p>
+          <div class="zs-modal__actions zs-modal__actions--split">
+            <a href="https://vk.com/" target="_blank" rel="noopener" class="zs-gold-btn">Перейти во ВКонтакте →</a>
+            <button type="button" class="zs-ghost-btn" data-close-modal>Закрыть</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initHeroFx(){
+      const host = document.getElementById('heroFx');
+      if (!host) return;
+      const sparks = [
+        { left:'48%', top:'68%', size:5, dx:95,  dy:-140, dur:'6.8s', delay:'0s' },
+        { left:'56%', top:'54%', size:4, dx:120, dy:-110, dur:'7.6s', delay:'1.4s' },
+        { left:'64%', top:'74%', size:6, dx:80,  dy:-165, dur:'8.2s', delay:'2.2s' },
+        { left:'72%', top:'60%', size:4, dx:105, dy:-125, dur:'6.4s', delay:'3.1s' },
+        { left:'80%', top:'48%', size:5, dx:75,  dy:-95,  dur:'7.9s', delay:'0.9s' },
+        { left:'86%', top:'70%', size:3, dx:65,  dy:-130, dur:'8.5s', delay:'4.0s' }
+      ];
+      sparks.forEach(s => {
+        const el = document.createElement('span');
+        el.className = 'zs-spark';
+        el.style.left = s.left;
+        el.style.top = s.top;
+        el.style.width = s.size + 'px';
+        el.style.height = s.size + 'px';
+        el.style.setProperty('--dx', s.dx + 'px');
+        el.style.setProperty('--dy', s.dy + 'px');
+        el.style.setProperty('--dur', s.dur);
+        el.style.setProperty('--delay', s.delay);
+        host.appendChild(el);
+      });
+      const butterflies = [
+        { left:'52%', top:'62%', bx:160, by:-135, bdur:'10.5s', bdelay:'0.5s' },
+        { left:'67%', top:'46%', bx:130, by:-110, bdur:'12s',   bdelay:'3.2s' },
+        { left:'76%', top:'67%', bx:110, by:-145, bdur:'11.4s', bdelay:'6.0s' }
+      ];
+      butterflies.forEach(b => {
+        const el = document.createElement('span');
+        el.className = 'zs-butterfly';
+        el.style.left = b.left;
+        el.style.top = b.top;
+        el.style.setProperty('--bx', b.bx + 'px');
+        el.style.setProperty('--by', b.by + 'px');
+        el.style.setProperty('--bdur', b.bdur);
+        el.style.setProperty('--bdelay', b.bdelay);
+        host.appendChild(el);
+      });
+    })();
+
+    const header = document.getElementById('siteHeader');
+    const scrollBar = document.getElementById('zsScrollBar');
+    const burger = document.getElementById('burgerBtn');
+    const nav = document.getElementById('mainNav');
+
+    function updateScrollProgress(){
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 24);
+      if (scrollBar) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+        scrollBar.style.width = pct.toFixed(2) + '%';
+      }
+    }
+
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', updateScrollProgress, { passive: true });
+    window.addEventListener('load', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    (function initCardTilt(){
+      if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+
+      document.querySelectorAll('.zs-fact, .zs-award, .zs-step').forEach(card => {
+        const shine = document.createElement('span');
+        shine.className = 'zs-tilt-shine';
+        card.appendChild(shine);
+
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          const rx = (0.5 - y) * 7;
+          const ry = (x - 0.5) * 9;
+          card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    })();
+
+    burger.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.querySelectorAll('#faqList .faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    (function initApplyModalWithSheets(){
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQ8hptxXiyluLbe_5fPrtQV0H7UyfirWjDnvUPTDap7bfKky3UZsBc5L0_4jWODxWP/exec';
+      const VK_GROUP_URL = 'https://vk.com/';
+      const MAX_PHOTO_SIDE = 1600;
+      const PHOTO_JPEG_QUALITY = 0.8;
+
+      const modal = document.getElementById('applyModal');
+      const form = document.getElementById('zsApplyForm');
+      const errorEl = document.getElementById('zsFormError');
+      const payErrorEl = document.getElementById('zsPayError');
+      const draftStatusEl = document.getElementById('zsDraftStatus');
+      const summaryEl = document.getElementById('zsSummary');
+      const photoInput = document.getElementById('zsWorkPhoto');
+      const photoPreview = document.getElementById('zsPhotoPreview');
+      const photoThumb = document.getElementById('zsPhotoThumb');
+      const uploadLabel = document.getElementById('zsUploadLabel');
+      const backBtn = document.getElementById('zsBackToForm');
+      const payBtn = document.getElementById('zsConfirmPayBtn');
+      const codeEl = document.getElementById('zsCodeWord');
+      const copyBtn = document.getElementById('zsCopyCodeBtn');
+      const confettiLayer = document.getElementById('zsConfettiLayer');
+      if (!modal || !form) return;
+
+      const vkLink = modal.querySelector('.zs-done a[href*="vk.com"]');
+      if (vkLink) vkLink.href = VK_GROUP_URL;
+
+      const footerVkLink = document.querySelector('.zs-footer__soc[aria-label="ВКонтакте"]');
+      if (footerVkLink) footerVkLink.href = VK_GROUP_URL;
+
+      const steps = Array.from(modal.querySelectorAll('.zs-modal__step'));
+      const dots = Array.from(modal.querySelectorAll('[data-step-dot]'));
+      let currentStep = 'form';
+      let draft = null;
+      let photoBase64 = '';
+      let photoMime = '';
+      let photoUploadName = '';
+      let photoPreviewUrl = '';
+      let draftPromise = null;
+      let draftReady = false;
+      let isSubmittingForm = false;
+      let isPaying = false;
+
+      function triggerDoneConfetti(){
+        if (!confettiLayer) return;
+        if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+        confettiLayer.innerHTML = '';
+        const colors = ['#fff3c8', '#f4cf7a', '#e6b456', '#d49a3a', '#ffe7a6'];
+        const count = 32;
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'zs-confetti-piece';
+          piece.style.left = (4 + Math.random() * 92).toFixed(1) + '%';
+          piece.style.background = colors[i % colors.length];
+          piece.style.width = (5 + Math.random() * 6).toFixed(0) + 'px';
+          piece.style.height = (9 + Math.random() * 8).toFixed(0) + 'px';
+          piece.style.setProperty('--cx', ((Math.random() - 0.5) * 160).toFixed(0) + 'px');
+          piece.style.setProperty('--crot', ((Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 360)).toFixed(0) + 'deg');
+          piece.style.setProperty('--cdur', (1.8 + Math.random() * 1.2).toFixed(2) + 's');
+          piece.style.setProperty('--cdelay', (Math.random() * 0.35).toFixed(2) + 's');
+          confettiLayer.appendChild(piece);
+        }
+      }
+
+      function createApplicationId(){
+        const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+        return 'ZS-' + Date.now() + '-' + rand;
+      }
+
+      function setDraftStatus(text, isPending){
+        if (!draftStatusEl) return;
+        if (!text) {
+          draftStatusEl.textContent = '';
+          draftStatusEl.hidden = true;
+          if (payBtn && !isPaying) payBtn.disabled = false;
+          return;
+        }
+        draftStatusEl.textContent = text;
+        draftStatusEl.hidden = false;
+        if (payBtn) payBtn.disabled = Boolean(isPending || isPaying);
+      }
+
+      function showPayError(message){
+        if (!payErrorEl) return;
+        payErrorEl.textContent = message;
+        payErrorEl.hidden = false;
+      }
+
+      function clearPayError(){
+        if (!payErrorEl) return;
+        payErrorEl.textContent = '';
+        payErrorEl.hidden = true;
+      }
+
+      function setStep(name){
+        currentStep = name;
+        if (name === 'pay') clearPayError();
+        steps.forEach(el => {
+          const active = el.dataset.step === name;
+          el.classList.toggle('is-active', active);
+          el.hidden = !active;
+          if (active) el.scrollTop = 0;
+        });
+        dots.forEach(dot => dot.classList.toggle('is-active', dot.dataset.stepDot === name));
+        if (name === 'done') triggerDoneConfetti();
+        else if (confettiLayer) confettiLayer.innerHTML = '';
+      }
+
+      function resetApplicationState(){
+        form.reset();
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+        clearPayError();
+        setDraftStatus('', false);
+
+        if (photoPreviewUrl) {
+          URL.revokeObjectURL(photoPreviewUrl);
+          photoPreviewUrl = '';
+        }
+        photoBase64 = '';
+        photoMime = '';
+        photoUploadName = '';
+        photoPreview.hidden = true;
+        uploadLabel.textContent = 'Выбрать фото работы';
+
+        draft = null;
+        draftPromise = null;
+        draftReady = false;
+        codeEl.textContent = '—';
+        summaryEl.innerHTML = '';
+        if (confettiLayer) confettiLayer.innerHTML = '';
+        setStep('form');
+      }
+
+      function openModal(initialStep = 'form'){
+        clearPayError();
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        setStep(initialStep);
+      }
+
+      function closeModal(){
+        const finished = currentStep === 'done';
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (confettiLayer) confettiLayer.innerHTML = '';
+        if (finished) {
+          resetApplicationState();
+        }
+      }
+
+      document.querySelectorAll('[data-open-apply], a[href="#apply"], .zs-nav__cta').forEach(btn => {
+        if (btn.closest('#applyModal')) return;
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal(currentStep || 'form');
+        });
+      });
+
+      modal.querySelectorAll('[data-close-modal]').forEach(el => {
+        el.addEventListener('click', closeModal);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+
+      function rawBase64FromDataUrl(dataUrl){
+        const str = String(dataUrl || '');
+        const commaIndex = str.indexOf(',');
+        return commaIndex >= 0 ? str.slice(commaIndex + 1) : str;
+      }
+
+      function readFileAsDataUrl(file){
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function prepareCompressedPhoto(file){
+        const originalDataUrl = await readFileAsDataUrl(file);
+        const fallback = {
+          base64: rawBase64FromDataUrl(originalDataUrl),
+          mime: file.type || 'image/jpeg',
+          uploadName: file.name
+        };
+
+        try {
+          const img = new Image();
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = originalDataUrl;
+          });
+
+          const width = img.naturalWidth || img.width;
+          const height = img.naturalHeight || img.height;
+          if (!width || !height) return fallback;
+
+          const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(width, height));
+          const targetW = Math.max(1, Math.round(width * scale));
+          const targetH = Math.max(1, Math.round(height * scale));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return fallback;
+
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', PHOTO_JPEG_QUALITY);
+          const compressedBase64 = rawBase64FromDataUrl(compressedDataUrl);
+
+          if (!compressedBase64 || compressedBase64.length >= fallback.base64.length) {
+            return fallback;
+          }
+
+          const baseName = file.name.replace(/\.[^.]+$/, '') || 'work';
+          return {
+            base64: compressedBase64,
+            mime: 'image/jpeg',
+            uploadName: baseName + '.jpg'
+          };
+        } catch {
+          return fallback;
+        }
+      }
+
+      photoInput?.addEventListener('change', async () => {
+        const file = photoInput.files && photoInput.files[0];
+        if (photoPreviewUrl) {
+          URL.revokeObjectURL(photoPreviewUrl);
+          photoPreviewUrl = '';
+        }
+        if (!file) {
+          photoPreview.hidden = true;
+          uploadLabel.textContent = 'Выбрать фото работы';
+          photoBase64 = '';
+          photoMime = '';
+          photoUploadName = '';
+          draftReady = false;
+          return;
+        }
+
+        uploadLabel.textContent = 'Сжимаем фото...';
+        photoMime = file.type || 'image/jpeg';
+        photoPreviewUrl = URL.createObjectURL(file);
+        photoThumb.src = photoPreviewUrl;
+        photoPreview.hidden = false;
+
+        const prepared = await prepareCompressedPhoto(file);
+        photoBase64 = prepared.base64;
+        photoMime = prepared.mime;
+        photoUploadName = prepared.uploadName;
+        draftReady = false;
+        draftPromise = null;
+        if (draft) draft.applicationId = createApplicationId();
+        const approxKb = Math.max(1, Math.round((prepared.base64.length * 0.75) / 1024));
+        uploadLabel.textContent = `${file.name} (~${approxKb} КБ)`;
+      });
+
+      async function sendToAppsScript(payload){
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('ВАШ_DEPLOYMENT_ID')) {
+          throw new Error('Не настроен APPS_SCRIPT_URL');
+        }
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        return res.json();
+      }
+
+      function startBackgroundDraftSync(payload){
+        draftReady = false;
+        setDraftStatus('Черновик и фото загружаются в фоне — можно проверить данные.', true);
+        draftPromise = sendToAppsScript(payload)
+          .then((resp) => {
+            if (resp && resp.ok === false) {
+              throw new Error(resp.error || 'Ошибка сохранения черновика');
+            }
+            draftReady = true;
+            setDraftStatus('Черновик сохранён, можно переходить к оплате.', false);
+            return resp;
+          })
+          .catch((err) => {
+            console.warn('Draft sync warning:', err);
+            draftReady = false;
+            setDraftStatus('Не удалось отправить черновик в фоне — при оплате повторим отправку данных.', false);
+            return null;
+          });
+        return draftPromise;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmittingForm) return;
+        errorEl.hidden = true;
+
+        const file = photoInput?.files?.[0];
+        if (!form.checkValidity() || !file) {
+          errorEl.textContent = !file
+            ? 'Загрузите фотографию работы перед переходом к оплате.'
+            : 'Заполните все обязательные поля и отметьте оба чекбокса согласия.';
+          errorEl.hidden = false;
+          return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+          errorEl.textContent = 'Размер файла не должен превышать 10 МБ.';
+          errorEl.hidden = false;
+          return;
+        }
+
+        isSubmittingForm = true;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const prevText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Готовим фото...';
+
+        try {
+          if (!photoBase64) {
+            const prepared = await prepareCompressedPhoto(file);
+            photoBase64 = prepared.base64;
+            photoMime = prepared.mime;
+            photoUploadName = prepared.uploadName;
+          }
+
+          const fd = new FormData(form);
+          const applicationId = draft?.applicationId || createApplicationId();
+          const consentPublish = form.querySelector('input[name="consentPublish"]')?.checked ? 'Да' : 'Нет';
+
+          draft = {
+            applicationId,
+            codeWord: '',
+            childName: String(fd.get('childName') || '').trim(),
+            age: String(fd.get('age') || '').trim(),
+            city: String(fd.get('city') || '').trim(),
+            kindergarten: String(fd.get('kindergarten') || '').trim(),
+            groupName: String(fd.get('groupName') || '').trim(),
+            workTitle: String(fd.get('workTitle') || '').trim(),
+            technique: String(fd.get('technique') || '').trim(),
+            contact: String(fd.get('contact') || '').trim(),
+            photoName: photoUploadName || file.name,
+            amount: 390,
+            consentPublish
+          };
+
+          summaryEl.innerHTML = [
+            ['Участник', `${draft.childName}, ${draft.age}`],
+            ['Город', draft.city],
+            ['Детский сад / группа', `${draft.kindergarten}, ${draft.groupName}`],
+            ['Работа и техника', `${draft.workTitle} (${draft.technique})`],
+            ['Контакт', draft.contact],
+            ['Файл', draft.photoName],
+            ['Публикация работы', draft.consentPublish]
+          ].map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join('');
+
+          setStep('pay');
+          startBackgroundDraftSync({
+            action: 'create_draft',
+            ...draft,
+            photoBase64,
+            photoMime
+          });
+        } finally {
+          isSubmittingForm = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevText;
+        }
+      });
+
+      backBtn?.addEventListener('click', () => {
+        if (isPaying) return;
+        setStep('form');
+      });
+
+      payBtn?.addEventListener('click', async () => {
+        if (!draft || isPaying) return;
+        clearPayError();
+
+        isPaying = true;
+        const prevText = payBtn.textContent;
+        payBtn.disabled = true;
+        payBtn.textContent = 'Подтверждаем оплату...';
+
+        try {
+          if (draftPromise) {
+            await draftPromise;
+          }
+
+          const payload = {
+            action: 'mark_paid',
+            applicationId: draft.applicationId,
+            childName: draft.childName,
+            age: draft.age,
+            city: draft.city,
+            kindergarten: draft.kindergarten,
+            groupName: draft.groupName,
+            workTitle: draft.workTitle,
+            technique: draft.technique,
+            contact: draft.contact,
+            photoName: draft.photoName,
+            amount: draft.amount,
+            consentPublish: draft.consentPublish
+          };
+
+          if (!draftReady && photoBase64) {
+            payload.photoBase64 = photoBase64;
+            payload.photoMime = photoMime;
+          }
+
+          const resp = await sendToAppsScript(payload);
+
+          const finalCode = resp && resp.ok ? String(resp.codeWord || '').trim() : '';
+          if (!finalCode) {
+            showPayError(
+              resp && resp.error
+                ? 'Не удалось подтвердить оплату: ' + resp.error
+                : 'Сервер не вернул кодовое слово. Попробуйте ещё раз через минуту.'
+            );
+            return;
+          }
+
+          draft.codeWord = finalCode;
+          codeEl.textContent = finalCode;
+          setStep('done');
+        } catch (err) {
+          console.warn('Payment sync warning:', err);
+          showPayError('Нет связи с сервером подтверждения. Оплата не отмечена как завершённая — попробуйте ещё раз.');
+        } finally {
+          isPaying = false;
+          payBtn.disabled = false;
+          payBtn.textContent = prevText;
+        }
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        const text = codeEl.textContent.trim();
+        if (!text || text === '—') return;
+        const pulse = () => {
+          copyBtn.classList.add('is-copied');
+          setTimeout(() => copyBtn.classList.remove('is-copied'), 280);
+        };
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = 'Скопировано';
+          pulse();
+          setTimeout(() => { copyBtn.textContent = 'Копировать'; }, 1800);
+        } catch {
+          copyBtn.textContent = 'Готово';
+          pulse();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
