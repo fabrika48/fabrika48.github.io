@@ -717,8 +717,8 @@
     (function initApplyModalWithSheets(){
       const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQ8hptxXiyluLbe_5fPrtQV0H7UyfirWjDnvUPTDap7bfKky3UZsBc5L0_4jWODxWP/exec';
       const VK_GROUP_URL = 'https://vk.com/';
-      const MAX_PHOTO_SIDE = 1600;
-      const PHOTO_JPEG_QUALITY = 0.8;
+      const MAX_PHOTO_SIDE = 1200;
+      const PHOTO_JPEG_QUALITY = 0.72;
       const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
       const ALLOWED_PHOTO_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
@@ -786,8 +786,7 @@
       function syncModalActionButtons(){
         if (submitBtn) submitBtn.disabled = Boolean(isSubmittingForm || isCompressingPhoto);
         if (payBtn) {
-          const draftPending = Boolean(draftPromise && !draftReady && currentStep === 'pay');
-          payBtn.disabled = Boolean(isPaying || draftPending);
+          payBtn.disabled = Boolean(isPaying);
         }
         if (backBtn) backBtn.disabled = Boolean(isPaying);
         if (copyBtn) copyBtn.disabled = Boolean(isCopyingCode);
@@ -1197,6 +1196,27 @@
           return;
         }
 
+        if (file.size > MAX_PHOTO_BYTES) {
+          errorEl.textContent = 'Размер файла не должен превышать 10 МБ.';
+          errorEl.hidden = false;
+          return;
+        }
+
+        const contactInput = form.querySelector('input[name="contact"]');
+        const contactVal = String(contactInput?.value || '').trim();
+        const phoneDigits = contactVal.replace(/\D/g, '');
+        const isValidPhone = phoneDigits.length === 11 && /^[78]/.test(phoneDigits);
+        const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactVal);
+        const isValidVk = /^(https?:\/\/)?(www\.)?vk\.com\/[A-Za-z0-9_.-]{3,}$/i.test(contactVal) || /^@[A-Za-z0-9_.-]{3,}$/.test(contactVal);
+
+        if (!isValidPhone && !isValidEmail && !isValidVk) {
+          errorEl.textContent = 'Укажите полный номер телефона (например, +7 (999) 000-00-00), почту или ссылку на профиль ВК.';
+          errorEl.hidden = false;
+          contactInput?.focus();
+          return;
+        }
+
+        isSubmittingForm = true;
         isSubmittingForm = true;
         const prevText = submitBtn.textContent;
         syncModalActionButtons();
