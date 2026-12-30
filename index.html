@@ -1196,12 +1196,35 @@
           return;
         }
 
-        if (file.size > MAX_PHOTO_BYTES) {
-          errorEl.textContent = 'Размер файла не должен превышать 10 МБ.';
+        const childNameInput = form.querySelector('input[name="childName"]');
+        const childNameVal = String(childNameInput?.value || '').trim();
+        const nameParts = childNameVal
+          .split(/\s+/)
+          .filter(part => /^[А-ЯЁA-Zа-яёa-z-]{2,}$/.test(part) && /[А-ЯЁA-Zа-яёa-z]/.test(part));
+        if (nameParts.length < 2) {
+          errorEl.textContent = 'Укажите и имя, и фамилию ребёнка (например, Софья Смирнова).';
           errorEl.hidden = false;
+          childNameInput?.focus();
           return;
         }
 
+        const textFieldsToCheck = [
+          ['city', 'Укажите город без прочерков и пробелов.'],
+          ['kindergarten', 'Укажите детский сад без прочерков и пробелов.'],
+          ['groupName', 'Укажите группу без прочерков и пробелов.'],
+          ['workTitle', 'Укажите название работы без прочерков и пробелов.'],
+          ['technique', 'Выберите технику исполнения.']
+        ];
+        for (const [fieldName, msg] of textFieldsToCheck) {
+          const el = form.querySelector(`[name="${fieldName}"]`);
+          const val = String(el?.value || '').trim();
+          if (!val || /^[\s\-—–−._,;/\\]+$/.test(val) || !/[A-Za-zА-Яа-яЁё0-9]/.test(val)) {
+            errorEl.textContent = msg;
+            errorEl.hidden = false;
+            el?.focus();
+            return;
+          }
+        }
         const contactInput = form.querySelector('input[name="contact"]');
         const contactVal = String(contactInput?.value || '').trim();
         const phoneDigits = contactVal.replace(/\D/g, '');
@@ -1216,7 +1239,6 @@
           return;
         }
 
-        isSubmittingForm = true;
         isSubmittingForm = true;
         const prevText = submitBtn.textContent;
         syncModalActionButtons();
@@ -1234,7 +1256,9 @@
 
           const fd = new FormData(form);
           const applicationId = draft?.applicationId || createApplicationId();
-          const consentPublish = form.querySelector('input[name="consentPublish"]')?.checked ? 'Да' : 'Нет';
+                    const consentPublish = form.querySelector('input[name="consentPublish"]')?.checked ? 'Да' : 'Нет';
+          const consentPd = form.querySelector('input[name="consentPd"]')?.checked ? 'Да' : 'Нет';
+          const consentRules = form.querySelector('input[name="consentRules"]')?.checked ? 'Да' : 'Нет';
 
           draft = {
             applicationId,
@@ -1249,7 +1273,9 @@
             contact: String(fd.get('contact') || '').trim(),
             photoName: photoUploadName || file.name,
             amount: 390,
-            consentPublish
+            consentPublish,
+            consentPd,
+            consentRules
           };
 
           renderSummary([
@@ -1306,7 +1332,9 @@
             contact: draft.contact,
             photoName: draft.photoName,
             amount: draft.amount,
-            consentPublish: draft.consentPublish
+            consentPublish: draft.consentPublish,
+            consentPd: draft.consentPd,
+            consentRules: draft.consentRules,
           };
 
           if (!draftReady && photoBase64) {
